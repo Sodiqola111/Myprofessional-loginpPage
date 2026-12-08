@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moxie Infotech Login &amp; Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login page -->
+  
+  <main id="loginPage" class="card">
+    <h1 class="brand">MOXIE INFOTECH</h1>
+    <h1>Login</h1>
+
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="loginError" class="error" role="alert"></p>
+  </main>
+
+  <!-- User dashboard (hidden until login succeeds) -->
+  <main id="dashboard" class="card" hidden>
+    <p id="loadingMessage" hidden>Loading user information...</p>
+    <p id="apiError" class="error" role="alert" hidden></p>
+
+    <section id="profile" hidden>
+      <img id="profileImage" src="" alt="User profile picture">
+      <h1 id="greeting"></h1>
+
+      <h2>Personal Details</h2>
+      <p><strong>Email:</strong> <span id="email"></span></p>
+      <p><strong>Phone:</strong> <span id="phone"></span></p>
+      <p><strong>Age:</strong> <span id="age"></span></p>
+      <p><strong>Gender:</strong> <span id="gender"></span></p>
+
+      <h2>Address</h2>
+      <p><strong>City:</strong> <span id="city"></span></p>
+      <p><strong>Country:</strong> <span id="country"></span></p>
+
+      <h2>Company</h2>
+      <p><strong>Name:</strong> <span id="companyName"></span></p>
+      <p><strong>Job Title:</strong> <span id="jobTitle"></span></p>
+      <p><strong>Department:</strong> <span id="department"></span></p>
+    </section>
+
+    <button type="button" id="logoutButton" hidden>Logout</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

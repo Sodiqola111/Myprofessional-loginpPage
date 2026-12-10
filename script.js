@@ -1,6 +1,6 @@
 // Hard-coded accounts (for classroom practice only, not secure in a real app)
 const accounts = [
-  { username: "sodiqola111", password: "1234", userId: 1 },
+  { username: "student1", password: "1234", userId: 1 },
   { username: "student2", password: "5678", userId: 2 }
 ];
 
@@ -38,50 +38,31 @@ loginForm.addEventListener("submit", (event) => {
 
 // Get the user from the API
 async function fetchUser(userId) {
+  loadingMessage.hidden = false;
+  apiError.hidden = true;
   profile.hidden = true;
-  logoutButton.hidden = false;
+  logoutButton.hidden = true;
 
-//My details
-const user = {
-  firstName: "Sodiq",
-  middleName: "Olanrewaju",
-  lastName: "Lawal",
-  email: "sodiqola111@gmail.com",
-  phone: "+2349030508181",
-  age: "90",
-  gender: "Male",
-  image: "IMG-2026.jpg",
-  address:{
-    city: "Lagos",
-    country: "Nigeria"
-  },
-  company:{
-    name: "Moxie Infotech",
-    title: "IT Officer",
-    department: "Software development"
-  },
+  try {
+    const response = await fetch(`https://dummyjson.com/users/${userId}`);
 
-};
-displayUser(user);
-}
-
-  //   // fetch() does not throw on errors like 404 or 500, so check manually
-  //   if (!response.ok) {
-  //     throw new Error(`Request failed with status ${response.status}`);
-  //   }
-
-  //   const user = await response.json();
-  //   displayUser(user);
-  // } catch (error) {
-  //   console.error(error);
-  //   apiError.textContent = "Unable to load user information. Please try again.";
-  //   apiError.hidden = false;
-  // } finally {
-    // Runs whether the request succeeded or failed
-    
-    {loadingMessage.hidden = true;
-    logoutButton.hidden = false;
+    // fetch() does not throw on errors like 404 or 500, so check manually
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
     }
+
+    const user = await response.json();
+    displayUser(user);
+  } catch (error) {
+    console.error(error);
+    apiError.textContent = "Unable to load user information. Please try again.";
+    apiError.hidden = false;
+  } finally {
+    // Runs whether the request succeeded or failed
+    loadingMessage.hidden = true;
+    logoutButton.hidden = false;
+  }
+}
 
 // Put the user's information on the page
 function displayUser(user) {
